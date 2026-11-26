@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect — Find your next workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #142b22;
+      --muted: #69736c;
+      --green: #16392d;
+      --paper: #faf8f0;
+      --line: #526055;
+      --lime: #d5ff24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 14px 'DM Sans', system-ui, sans-serif;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .wrap {
+      max-width: 1366px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* Navigation */
+    .topbar {
+      height: 80px;
+      border-bottom: 1px solid #6c766d;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font: 600 28px 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.8px;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 36px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .navlinks a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .navlinks a.active {
+      border-bottom: 2px solid var(--lime);
+      padding-bottom: 4px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    .profile {
+      width: 42px;
+      height: 42px;
+      background: var(--green);
+      border: 2px solid var(--lime);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 360px;
+      margin-top: 24px;
+      padding: 36px 0 16px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 52%;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font: 600 clamp(44px, 5vw, 72px)/0.98 'Playfair Display', Georgia, serif;
+      letter-spacing: -2px;
+      margin: 6px 0 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.45;
+      max-width: 500px;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta {
+      background: var(--lime);
+      color: #12261b;
+      border: 0;
+      border-radius: 5px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .hero-cta:hover {
+      background: #c8f01e;
+    }
+
+    .statline {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+      color: #36463c;
+      font-size: 14px;
+    }
+
+    .statline b {
+      width: 4px;
+      height: 4px;
+      background: #36463c;
+      border-radius: 50%;
+    }
+
+    /* Campus Map Box */
+    .campus-map {
+      position: absolute;
+      right: 0;
+      top: 12px;
+      width: 45%;
+      height: 300px;
+      overflow: hidden;
+      border: 1px solid #aeb4a8;
+      background-color: #f7f5ec;
+      background-image:
+        linear-gradient(35deg, transparent 46%, #d1d3c9 47%, #d1d3c9 48%, transparent 49%),
+        linear-gradient(125deg, transparent 46%, #d1d3c9 47%, #d1d3c9 48%, transparent 49%);
+      background-size: 54px 54px;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 81% 88%, 81% 100%, 0 100%);
+    }
+
+    .map-road {
+      position: absolute;
+      background: #fffdf7;
+      border: 1px solid #d0d0c4;
+      z-index: 1;
+    }
+
+    .map-road.one {
+      width: 120%;
+      height: 22px;
+      left: -10%;
+      top: 48%;
+      transform: rotate(-25deg);
+    }
+
+    .map-road.two {
+      width: 20px;
+      height: 130%;
+      left: 58%;
+      top: -15%;
+      transform: rotate(18deg);
+    }
+
+    .map-building {
+      position: absolute;
+      z-index: 2;
+      background: #f2efe4;
+      border: 1px solid #68766b;
+      padding: 6px 9px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      box-shadow: 2px 3px 0 #d8d5c9;
+    }
+
+    .map-building.lab1 { left: 14%; top: 18%; }
+    .map-building.lab2 { right: 15%; top: 42%; }
+    .map-building.studio { left: 29%; bottom: 13%; }
+
+    .map-pin {
+      position: absolute;
+      z-index: 3;
+      left: 57%;
+      top: 44%;
+      width: 26px;
+      height: 26px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--lime);
+      border: 3px solid var(--green);
+      box-shadow: 0 0 0 6px rgba(213, 255, 36, 0.35);
+    }
+
+    .map-pin::after {
+      content: '';
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      top: 6px;
+      left: 6px;
+    }
+
+    .map-note {
+      position: absolute;
+      z-index: 4;
+      right: 4%;
+      top: 8%;
+      background: #fffdf5;
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      font-size: 10px;
+      line-height: 1.4;
+      box-shadow: 3px 4px 0 #d4d2c8;
+    }
+
+    .map-note strong {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.8px;
+      margin-bottom: 3px;
+    }
+
+    /* Workshops Section */
+    .section-head {
+      max-width: 485px;
+      margin: 0 0 14px;
+    }
+
+    .section-head h2 {
+      font: 600 38px/1.08 'Playfair Display', Georgia, serif;
+      letter-spacing: -1px;
+      margin: 0 0 10px;
+    }
+
+    .section-head p {
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 0 0 18px 43%;
+    }
+
+    .search {
+      flex: 1;
+      position: relative;
+    }
+
+    .search svg {
+      position: absolute;
+      width: 18px;
+      left: 14px;
+      top: 13px;
+      color: #37463b;
+    }
+
+    .search input {
+      width: 100%;
+      height: 45px;
+      padding: 0 14px 0 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+    }
+
+    .filters select, .reset {
+      height: 45px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      font-weight: 600;
+    }
+
+    .reset:hover, .details:hover {
+      background: #edf0e5;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: transparent;
+      border: 1px solid #5a655d;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(20, 43, 34, 0.1);
+      border-color: #18392d;
+    }
+
+    .art {
+      height: 48px;
+    }
+
+    .art.web { background: #a9cbb4; }
+    .art.design { background: #dbb69d; }
+    .art.tools { background: #b7bfd8; }
+
+    .cardbody {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cardtop {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 700;
+      color: #385a47;
+    }
+
+    .seats {
+      font-size: 11px;
+      color: #59645b;
+      font-weight: 600;
+    }
+
+    .seats.full {
+      color: #9d392c;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin: 0 0 4px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #35443a;
+    }
+
+    .cardfoot {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .id {
+      font-size: 11px;
+      color: #69736c;
+    }
+
+    .details {
+      flex: 1;
+      border: 1px solid #70796f;
+      background: transparent;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      border: 1px solid #657064;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      padding: 16px 0 20px;
+      border-top: 1px solid #6c766d;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .footer strong {
+      font: 600 19px 'Playfair Display', Georgia, serif;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 29, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--paper);
+      border: 1px solid #657064;
+      border-radius: 8px;
+      width: min(480px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal h2 {
+      font: 600 26px 'Playfair Display', Georgia, serif;
+      margin-bottom: 4px;
+    }
+
+    .close {
+      border: 1px solid #879087;
+      background: transparent;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .modal-sub {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: #f0efe6;
+      padding: 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .modal-detail span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .form-title {
+      font: 600 20px 'Playfair Display', Georgia, serif;
+      margin: 18px 0 10px;
+    }
+
+    .field {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .field input, .field select {
+      display: block;
+      width: 100%;
+      height: 42px;
+      margin-top: 6px;
+      padding: 0 11px;
+      border: 1px solid #8a938a;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .form-error {
+      min-height: 18px;
+      color: #9d392c;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    .submit {
+      width: 100%;
+    }
+
+    .success {
+      color: #1e6448;
+      font-weight: 700;
+      margin-top: 13px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .modal-open {
+      overflow: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid #86a74a;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 950px) {
+      .wrap { padding: 0 24px; }
+      .filters { margin-left: 24%; }
+      .hero-content { max-width: 52%; }
+      .campus-map { width: 44%; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 650px) {
+      .wrap { padding: 0 16px; }
+      .topbar { height: 64px; }
+      .brand { font-size: 22px; }
+      .navlinks, .nav-right span { display: none; }
+      .hero { min-height: auto; padding: 20px 0 12px; }
+      .hero-content { max-width: 100%; }
+      .campus-map {
+        position: relative;
+        width: 100%;
+        height: 210px;
+        margin-top: 20px;
+      }
+      .section-head h2 { font-size: 28px; }
+      .filters { margin: 0 0 16px; flex-wrap: wrap; }
+      .search { flex-basis: 100%; }
+      .filters select, .reset { flex: 1; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#">CampusConnect</a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#workshops" class="active">Workshops</a>
+        <a href="#footer">About</a>
+      </nav>
+      <div class="nav-right">
+        <span>For students</span>
+        <div class="profile" aria-label="Student profile">CC</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Make room for your next big idea.</h1>
+        <p>Hands-on campus workshops, practical skills, and open lab sessions for university students.</p>
+        <button class="hero-cta" type="button" onclick="document.getElementById('workshops').scrollIntoView({ behavior: 'smooth' })">
+          Explore workshops &rarr;
+        </button>
+        <div class="statline">
+          <span><strong>6</strong> upcoming sessions</span>
+          <b></b>
+          <span>Open for Semesters 4–8</span>
+        </div>
+      </div>
+
+      <div class="campus-map" aria-hidden="true">
+        <span class="map-road one"></span>
+        <span class="map-road two"></span>
+        <span class="map-building lab1">LAB 103</span>
+        <span class="map-building lab2">LAB 001</span>
+        <span class="map-building studio">STUDIO 2</span>
+        <span class="map-pin"></span>
+        <span class="map-note"><strong>CAMPUS LABS</strong>Find a workshop<br>and reserve a seat.</span>
+      </div>
+    </section>
+
+    <section id="workshops">
+      <div class="section-head">
+        <h2>Find your next workshop</h2>
+        <p>Pick a session and start learning something fresh.</p>
+      </div>
+
+      <div class="filters">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <input id="search" type="search" placeholder="Search workshops..." aria-label="Search workshops by title">
+        </label>
+
+        <select id="category" aria-label="Filter by category">
+          <option value="All">All categories</option>
+          <option value="Web">Web</option>
+          <option value="Design">Design</option>
+          <option value="Tools">Tools</option>
+        </select>
+
+        <button class="reset" id="reset" type="button">Reset filters</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <span>&copy; 2026 <strong>CampusConnect</strong> &middot; University Workshop Finder</span>
+      <span>WebForge 2026</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Workshop details</h2>
+          <p class="modal-sub">Review the workshop and reserve a seat.</p>
+        </div>
+        <button class="close" id="close" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-detail" id="modal-detail"></div>
+
+      <form id="registration" novalidate>
+        <h3 class="form-title">Register your place</h3>
+        <label class="field">
+          Full name
+          <input id="attendee-name" type="text" autocomplete="name" placeholder="Enter your full name" required>
+        </label>
+        <label class="field">
+          Email address
+          <input id="attendee-email" type="email" autocomplete="email" placeholder="student@example.com" required>
+        </label>
+        <label class="field">
+          Semester
+          <select id="semester" required>
+            <option value="">Select semester</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="hero-cta submit" id="submit-registration" type="submit">Confirm registration</button>
+      </form>
+
+      <div class="success" id="success" role="status"></div>
+
+      <div class="modal-actions">
+        <button class="reset" id="done" type="button">Back to workshops</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const workshops = [
+      { id: 'W01', title: 'React Starter Lab', category: 'Web', venue: 'Lab 103', seats: 12, style: 'web' },
+      { id: 'W02', title: 'Design for Everyone', category: 'Design', venue: 'Studio 2', seats: 8, style: 'design' },
+      { id: 'W03', title: 'Git Team Workflow', category: 'Tools', venue: 'Lab 001', seats: 0, style: 'tools' },
+      { id: 'W04', title: 'JavaScript Debug Clinic', category: 'Web', venue: 'Lab 103', seats: 6, style: 'web' },
+      { id: 'W05', title: 'Accessible Interfaces', category: 'Design', venue: 'Studio 2', seats: 10, style: 'design' },
+      { id: 'W06', title: 'API Testing Basics', category: 'Tools', venue: 'Lab 001', seats: 5, style: 'tools' }
+    ];
+
+    const grid = document.getElementById('grid');
+    const searchInput = document.getElementById('search');
+    const categorySelect = document.getElementById('category');
+    const backdrop = document.getElementById('backdrop');
+    const form = document.getElementById('registration');
+    const errorBox = document.getElementById('form-error');
+    const successBox = document.getElementById('success');
+
+    let selectedWorkshop = null;
+    let returnFocus = null;
+
+    function renderWorkshops() {
+      const query = searchInput.value.trim().toLowerCase();
+      const chosenCategory = categorySelect.value;
+
+      const filtered = workshops.filter(item => {
+        const matchesTitle = item.title.toLowerCase().includes(query);
+        const matchesCategory = chosenCategory === 'All' || item.category === chosenCategory;
+        return matchesTitle && matchesCategory;
+      });
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const emptyBox = document.createElement('div');
+        emptyBox.className = 'empty';
+        emptyBox.innerHTML = '<strong>No workshops found</strong><br><br>Try another search or reset your filters.';
+        grid.appendChild(emptyBox);
+        return;
+      }
+
+      filtered.forEach(w => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const seatText = w.seats > 0 ? `${w.seats} seats` : 'Fully booked';
+        const seatClass = w.seats > 0 ? 'seats' : 'seats full';
+
+        card.innerHTML = `
+          <div class="art ${w.style}" aria-hidden="true"></div>
+          <div class="cardbody">
+            <div class="cardtop">
+              <span class="category">${w.category}</span>
+              <span class="${seatClass}">${seatText}</span>
+            </div>
+            <h3>${w.title}</h3>
+            <div class="meta">
+              <span>${w.venue}</span>
+              <span>2 hours</span>
+            </div>
+            <div class="cardfoot">
+              <span class="id">${w.id}</span>
+              <button class="details" type="button" data-id="${w.id}">View details &rarr;</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateModalDetails(workshop) {
+      document.getElementById('modal-detail').innerHTML = `
+        <div><span>Workshop ID</span>${workshop.id}</div>
+        <div><span>Category</span>${workshop.category}</div>
+        <div><span>Venue</span>${workshop.venue}</div>
+        <div><span>Available seats</span>${workshop.seats}</div>
+      `;
+    }
+
+    function openWorkshop(id, triggerButton) {
+      selectedWorkshop = workshops.find(w => w.id === id);
+      if (!selectedWorkshop) return;
+
+      returnFocus = triggerButton;
+      document.getElementById('modal-title').textContent = selectedWorkshop.title;
+      updateModalDetails(selectedWorkshop);
+
+      form.reset();
+      successBox.textContent = '';
+
+      if (selectedWorkshop.seats === 0) {
+        form.hidden = true;
+        errorBox.textContent = 'This workshop is fully booked.';
+      } else {
+        form.hidden = false;
+        errorBox.textContent = '';
+      }
+
+      backdrop.classList.add('open');
+      document.body.classList.add('modal-open');
+      document.getElementById('close').focus();
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      if (returnFocus) {
+        returnFocus.focus();
+      }
+    }
+
+    grid.addEventListener('click', e => {
+      const btn = e.target.closest('[data-id]');
+      if (btn) {
+        openWorkshop(btn.dataset.id, btn);
+      }
+    });
+
+    searchInput.addEventListener('input', renderWorkshops);
+    categorySelect.addEventListener('change', renderWorkshops);
+
+    document.getElementById('reset').addEventListener('click', () => {
+      searchInput.value = '';
+      categorySelect.value = 'All';
+      renderWorkshops();
+    });
+
+    document.getElementById('close').addEventListener('click', closeModal);
+    document.getElementById('done').addEventListener('click', closeModal);
+
+    backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      errorBox.textContent = '';
+
+      const name = document.getElementById('attendee-name').value.trim();
+      const email = document.getElementById('attendee-email').value.trim();
+      const semester = Number(document.getElementById('semester').value);
+
+      if (!name) {
+        errorBox.textContent = 'Enter your full name.';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorBox.textContent = 'Enter a valid email address.';
+        return;
+      }
+
+      if (semester < 4 || semester > 8) {
+        errorBox.textContent = 'Choose a semester from 4 to 8.';
+        return;
+      }
+
+      if (!selectedWorkshop || selectedWorkshop.seats < 1) {
+        errorBox.textContent = 'No seats are available for this workshop.';
+        return;
+      }
+
+      selectedWorkshop.seats -= 1;
+      updateModalDetails(selectedWorkshop);
+      renderWorkshops();
+
+      form.hidden = true;
+      successBox.textContent = `Registration confirmed for ${name} (${email}) in ${selectedWorkshop.title}.`;
+    });
+
+    renderWorkshops();
+  </script>
+</body>
+</html>
